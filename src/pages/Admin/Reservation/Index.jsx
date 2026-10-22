@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BedDouble, CalendarDays, Loader2, Plus, Search, CalendarCheck2, Eye, AlertTriangle, User as UserIcon, ChevronDown, ChevronUp } from 'lucide-react';
+import { BedDouble, CalendarDays, Loader2, Plus, Search, CalendarCheck2, Eye, AlertTriangle, User as UserIcon, ChevronDown, ChevronUp, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { useAdminReservations } from '../../../hooks/useAdminReservations';
 import { ReservationModel, ReservationStatus } from '../../../models/ReservationModel';
 import { getImageUrl } from '../../../utils/getImageUrl';
@@ -127,6 +127,8 @@ function RoomGroup({ group, navigate, updateStatus, statuses }) {
                                 } else end.setHours(12, 0, 0);
                                 const isOngoing = res.status === 'confirmed' && now >= start && now <= end;
 
+                                const cniVerified = res.client?.customer_profile?.cni_verified;
+
                                 return (
                                     <tr
                                         key={res.id}
@@ -135,20 +137,45 @@ function RoomGroup({ group, navigate, updateStatus, statuses }) {
                                     >
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                {res.client?.profil ? (
-                                                    <img src={getImageUrl(res.client.profil)} alt="Avatar" className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0" />
-                                                ) : (
-                                                    <div className="w-9 h-9 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 shrink-0 font-bold text-xs">
-                                                        {res.client?.prenom?.[0]}{res.client?.nom?.[0]}
-                                                    </div>
-                                                )}
+                                                {/* Avatar */}
+                                                <div className="relative shrink-0">
+                                                    {res.client?.profil ? (
+                                                        <img src={getImageUrl(res.client.profil)} alt="Avatar" className="w-9 h-9 rounded-full object-cover border border-slate-200" />
+                                                    ) : (
+                                                        <div className="w-9 h-9 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 font-bold text-xs">
+                                                            {res.client?.prenom?.[0]}{res.client?.nom?.[0]}
+                                                        </div>
+                                                    )}
+                                                    {/* Pastille CNI sur l'avatar */}
+                                                    {!cniVerified && (
+                                                        <span
+                                                            className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-rose-500 border-2 border-white flex items-center justify-center"
+                                                            title="CNI non vérifiée"
+                                                        >
+                                                            <ShieldAlert className="w-2.5 h-2.5 text-white" />
+                                                        </span>
+                                                    )}
+                                                </div>
                                                 <div>
-                                                    <div className="flex items-center gap-2">
+                                                    <div className="flex items-center gap-2 flex-wrap">
                                                         <p className="font-bold text-slate-900">{res.client?.prenom} {res.client?.nom}</p>
                                                         {isOngoing && (
                                                             <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded shadow-sm">
                                                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                                                                 En cours
+                                                            </span>
+                                                        )}
+                                                        {/* Badge CNI côté nom */}
+                                                        {cniVerified === false && (
+                                                            <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider bg-rose-100 text-rose-600 px-1.5 py-0.5 rounded border border-rose-200">
+                                                                <ShieldAlert className="w-2.5 h-2.5" />
+                                                                CNI non vérif.
+                                                            </span>
+                                                        )}
+                                                        {cniVerified === true && (
+                                                            <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded border border-emerald-100">
+                                                                <ShieldCheck className="w-2.5 h-2.5" />
+                                                                CNI vérif.
                                                             </span>
                                                         )}
                                                     </div>

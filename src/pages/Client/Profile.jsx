@@ -260,10 +260,10 @@ export default function ClientProfile() {
                             <div>
                                 <p className="font-bold text-slate-800 text-base">Identité non vérifiée</p>
                                 <p className="text-sm text-slate-500 mt-1">
-                                    Les comptes non vérifiés ne peuvent pas faire de réservation. Veuillez compléter et soumettre vos informations CNI.
+                                    Soumettre votre CNI permet à notre équipe de valider vos réservations en priorité et accélère le traitement de vos demandes.
                                 </p>
                                 <span className="inline-block mt-2 bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-bold">
-                                    En attente de vérification
+                                    Recommandé pour une validation rapide
                                 </span>
                             </div>
                         </div>

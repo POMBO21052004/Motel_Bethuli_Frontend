@@ -356,16 +356,16 @@ export default function ClientDashboard() {
                 `}</style>
             </div>
 
-            {/* ── ALERTE CNI ────────────────────────────────────────────────── */}
+            {/* ── BANNIÈRE CNI (incitative, non bloquante) ─────────────────── */}
             {!cniVerified && (
                 <div className="flex items-start gap-4 p-5 rounded-2xl border border-amber-200 bg-amber-50">
                     <AlertTriangle className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" />
                     <div className="flex-1">
-                        <p className="font-black text-amber-800 text-sm">Votre identité n'est pas encore vérifiée</p>
-                        <p className="text-amber-700 text-xs mt-1">Pour effectuer une réservation, vous devez compléter et soumettre vos informations CNI.</p>
+                        <p className="font-black text-amber-800 text-sm">Accélérez la validation de vos réservations</p>
+                        <p className="text-amber-700 text-xs mt-1">En ajoutant votre CNI dans votre profil, notre équipe peut valider vos réservations en priorité. Cela n'est pas obligatoire mais fortement recommandé.</p>
                     </div>
                     <Link to="/client/profile" className="shrink-0 px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-black hover:bg-amber-600 transition-colors">
-                        Compléter →
+                        Ajouter →
                     </Link>
                 </div>
             )}

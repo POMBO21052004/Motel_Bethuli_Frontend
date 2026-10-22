@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CalendarDays, Loader2, Edit, Trash2, User, BedDouble, CheckCircle, Clock, Banknote, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Loader2, Edit, Trash2, User, BedDouble, CheckCircle, Clock, Banknote, ShieldAlert, ShieldCheck } from 'lucide-react';
 import adminService from '../../../services/adminService';
 import { getImageUrl } from '../../../utils/getImageUrl';
 import { ReservationModel } from '../../../models/ReservationModel';
@@ -157,19 +157,44 @@ export default function ReservationShow() {
                     </div>
 
                     {/* Client Info */}
-                    <div className="bg-white rounded-2xl border shadow-sm p-6 flex items-start gap-5" style={{ borderColor: `${T.outlineVariant}50` }}>
-                        <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center shrink-0">
-                            <User className="w-6 h-6 text-slate-400" />
-                        </div>
-                        <div className="flex-1">
-                            <h2 className="text-lg font-bold mb-1" style={{ color: T.onSurface }}>Client : {reservation.client?.prenom} {reservation.client?.nom}</h2>
-                            <p className="text-sm font-medium text-slate-500">{reservation.client?.email}</p>
-                            {reservation.client?.phone && <p className="text-sm font-medium text-slate-500">{reservation.client?.phone}</p>}
-                        </div>
-                        <button onClick={() => navigate(`/admin/clients/${reservation.client_id}`)} className="text-xs font-bold text-amber-600 hover:underline">
-                            Voir le profil
-                        </button>
-                    </div>
+                    {(() => {
+                        const cniVerified = reservation.client?.customer_profile?.cni_verified;
+                        return (
+                            <div className="bg-white rounded-2xl border shadow-sm p-6 flex items-start gap-5" style={{ borderColor: `${T.outlineVariant}50` }}>
+                                <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center shrink-0 relative">
+                                    {reservation.client?.profil ? (
+                                        <img src={getImageUrl(reservation.client.profil)} alt="Avatar" className="w-14 h-14 rounded-full object-cover" />
+                                    ) : (
+                                        <User className="w-6 h-6 text-slate-400" />
+                                    )}
+                                    {!cniVerified && (
+                                        <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-rose-500 border-2 border-white flex items-center justify-center shadow-sm" title="CNI non vérifiée">
+                                            <ShieldAlert className="w-3 h-3 text-white" />
+                                        </span>
+                                    )}
+                                </div>
+                                <div className="flex-1">
+                                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                                        <h2 className="text-lg font-bold" style={{ color: T.onSurface }}>Client : {reservation.client?.prenom} {reservation.client?.nom}</h2>
+                                        {cniVerified ? (
+                                            <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                                                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> CNI vérifiée
+                                            </span>
+                                        ) : (
+                                            <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-rose-50 text-rose-700 px-2.5 py-0.5 rounded-full border border-rose-200">
+                                                <ShieldAlert className="w-3.5 h-3.5 text-rose-600" /> CNI non vérifiée
+                                            </span>
+                                        )}
+                                    </div>
+                                    <p className="text-sm font-medium text-slate-500">{reservation.client?.email}</p>
+                                    {reservation.client?.phone && <p className="text-sm font-medium text-slate-500">{reservation.client?.phone}</p>}
+                                </div>
+                                <button onClick={() => navigate(`/admin/clients/${reservation.client_id}`)} className="text-xs font-bold text-amber-600 hover:underline">
+                                    Voir le profil
+                                </button>
+                            </div>
+                        );
+                    })()}
 
                     {/* Facturation */}
                     <div className="bg-white rounded-2xl border shadow-sm p-6" style={{ borderColor: `${T.outlineVariant}50` }}>

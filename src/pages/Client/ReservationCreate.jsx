@@ -133,35 +133,10 @@ export default function ClientReservationCreate() {
     };
 
     const cniVerified = profile?.customer_profile?.cni_verified;
+    const cniHasFiles = profile?.customer_profile?.cni_recto_path && profile?.customer_profile?.cni_verso_path;
 
     if (profileLoading || loadingRooms) {
         return <div className="flex justify-center py-24"><Loader2 className="h-8 w-8 animate-spin text-amber-500" /></div>;
-    }
-
-    if (!cniVerified && !successRes) {
-        return (
-            <div className="max-w-2xl mx-auto space-y-6 animate-in fade-in">
-                <div className="mb-6">
-                    <button onClick={() => navigate(-1)} className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-amber-600 transition-colors mb-4">
-                        <ArrowLeft className="w-4 h-4" /> Retour
-                    </button>
-                    <h1 className="text-3xl font-serif font-extrabold text-slate-800">Nouvelle Réservation</h1>
-                    <div className="w-16 h-1 bg-amber-500 rounded-full mt-2"></div>
-                </div>
-                <div className="bg-amber-50 border border-amber-200 p-6 rounded-xl text-center">
-                    <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
-                        <AlertTriangle className="w-8 h-8 text-amber-500" />
-                    </div>
-                    <h2 className="text-xl font-bold text-amber-800 mb-2">Vérification requise</h2>
-                    <p className="text-amber-700 text-sm mb-6">
-                        Pour des raisons de sécurité, votre identité doit être vérifiée avant de pouvoir effectuer une réservation. Veuillez soumettre votre Carte Nationale d'Identité.
-                    </p>
-                    <Link to="/client/profile" className="inline-block w-full sm:w-auto px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-base shadow-md transition-colors">
-                        Aller à mon profil
-                    </Link>
-                </div>
-            </div>
-        );
     }
 
     if (successRes) {
@@ -223,6 +198,35 @@ Merci d'avance pour votre prise en charge rapide !`);
                 <div className="bg-red-50 border-l-4 border-red-400 p-3 text-sm text-red-700 mb-6 flex items-center gap-3">
                     <AlertTriangle className="w-5 h-5 shrink-0" />
                     <span>{error}</span>
+                </div>
+            )}
+
+            {/* Bannière CNI non bloquante — encourage à accélérer la validation */}
+            {!cniVerified && (
+                <div className={`flex items-center gap-4 p-4 rounded-xl border ${cniHasFiles ? 'bg-blue-50 border-blue-200' : 'bg-amber-50 border-amber-200'}`}>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${cniHasFiles ? 'bg-blue-100' : 'bg-amber-100'}`}>
+                        <AlertTriangle className={`w-5 h-5 ${cniHasFiles ? 'text-blue-500' : 'text-amber-500'}`} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                        <p className={`text-sm font-bold ${cniHasFiles ? 'text-blue-800' : 'text-amber-800'}`}>
+                            {cniHasFiles
+                                ? 'CNI soumise — en attente de vérification'
+                                : 'Accélérez la validation de votre réservation'}
+                        </p>
+                        <p className={`text-xs mt-0.5 ${cniHasFiles ? 'text-blue-600' : 'text-amber-600'}`}>
+                            {cniHasFiles
+                                ? 'Votre CNI est en cours d\'examen. Une fois vérifiée, vos réservations seront traitées prioritairement.'
+                                : 'Ajouter votre CNI dans votre profil permet à notre équipe de valider votre réservation plus rapidement.'}
+                        </p>
+                    </div>
+                    {!cniHasFiles && (
+                        <Link
+                            to="/client/profile"
+                            className="shrink-0 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition-colors"
+                        >
+                            Ajouter →
+                        </Link>
+                    )}
                 </div>
             )}
 

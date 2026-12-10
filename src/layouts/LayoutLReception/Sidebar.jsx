@@ -22,7 +22,7 @@ export default function Sidebar() {
         try { return localStorage.getItem('mb_sidebar_collapsed') === 'true'; } catch { return false; }
     });
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [expandedSections, setExpandedSections] = useState(['dashboard', 'hotel', 'utilisateurs', 'administration']);
+    const [expandedSections, setExpandedSections] = useState(['dashboard', 'operations', 'clients', 'compte']);
     
     const location = useLocation();
     const navigate = useNavigate();
@@ -96,6 +96,15 @@ export default function Sidebar() {
             icon: <Users className="w-[18px] h-[18px]" />,
             items: [
                 { label: 'Liste des clients', icon: <Users className="w-[18px] h-[18px]" />, path: '/reception/clients' },
+            ],
+            show: true
+        },
+        {
+            id: 'compte',
+            title: 'Mon compte',
+            icon: <UserSearch className="w-[18px] h-[18px]" />,
+            items: [
+                { label: 'Mon profil', icon: <UserSearch className="w-[18px] h-[18px]" />, path: '/reception/profile' },
             ],
             show: true
         },

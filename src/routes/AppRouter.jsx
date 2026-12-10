@@ -53,6 +53,11 @@ import AdminProfile from '../pages/Admin/Profile';
 import AdminProfileEdit from '../pages/Admin/ProfileEdit';
 
 import ReceptionDashboard from '../pages/Reception/Dashboard';
+import ReceptionReservationShow from '../pages/Reception/ReservationShow';
+import ReceptionRoomShow from '../pages/Reception/RoomShow';
+import ReceptionClientShow from '../pages/Reception/ClientShow';
+import ReceptionProfile from '../pages/Reception/Profile';
+import ReceptionProfileEdit from '../pages/Reception/ProfileEdit';
 import ClientDashboard from '../pages/Client/Dashboard';
 import ReceptionReservations from '../pages/Reception/Reservations';
 import ReceptionRooms from '../pages/Reception/Rooms';
@@ -147,8 +152,13 @@ const AppRouter = () => {
                 <Route element={<LayoutReception />}>
                     <Route path="/reception/dashboard" element={<ReceptionDashboard />} />
                     <Route path="/reception/reservations" element={<ReceptionReservations />} />
+                    <Route path="/reception/reservations/:id" element={<ReceptionReservationShow />} />
                     <Route path="/reception/rooms" element={<ReceptionRooms />} />
+                    <Route path="/reception/rooms/:id" element={<ReceptionRoomShow />} />
                     <Route path="/reception/clients" element={<ReceptionClients />} />
+                    <Route path="/reception/clients/:id" element={<ReceptionClientShow />} />
+                    <Route path="/reception/profile" element={<ReceptionProfile />} />
+                    <Route path="/reception/profile/edit" element={<ReceptionProfileEdit />} />
                 </Route>
             </Route>
 

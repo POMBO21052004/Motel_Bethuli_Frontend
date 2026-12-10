@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Quote, Star } from 'lucide-react';
+import Reveal from '../common/Reveal';
 
 const testimonials = [
   {
@@ -77,12 +78,14 @@ const TestimonialSlider = () => {
   }, [maxIndex]);
 
   return (
-    <div className="bg-white py-16 overflow-hidden relative">
+    <div className="bg-white dark:bg-slate-900 py-20 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-extrabold text-slate-800">{t('testimonials')}</h2>
-          <div className="w-16 h-1 bg-amber-500 mx-auto mt-4 rounded-full"></div>
-        </div>
+        <Reveal className="text-center mb-14">
+          <span className="motif-divider text-amber-500 text-xs font-bold uppercase tracking-[0.25em] justify-center mb-3">
+            Ils nous ont fait confiance
+          </span>
+          <h2 className="font-serif text-3xl font-bold text-slate-800 dark:text-white">{t('testimonials')}</h2>
+        </Reveal>
 
         <div className="relative w-full mx-auto">
           {/* Slider Container */}
@@ -93,22 +96,22 @@ const TestimonialSlider = () => {
             >
               {testimonials.map((testimonial) => (
                 <div key={testimonial.id} className="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-4">
-                  <div className="bg-slate-50 rounded-2xl p-6 relative shadow-sm border border-gray-100 h-full flex flex-col justify-between">
-                    <Quote className="absolute top-4 left-4 text-amber-200 h-10 w-10 opacity-50" />
+                  <div className="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-6 relative shadow-sm border border-gray-100 dark:border-slate-700 h-full flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <Quote className="absolute top-4 left-4 text-amber-300/70 h-10 w-10 opacity-50" />
                     <div className="relative z-10 pt-4 flex-grow flex flex-col">
                       <div className="flex justify-center mb-4">
                         {[...Array(5)].map((_, i) => (
-                          <Star 
-                            key={i} 
-                            className={`h-4 w-4 ${i < testimonial.rating ? 'text-amber-500 fill-current' : 'text-gray-300'}`} 
+                          <Star
+                            key={i}
+                            className={`h-4 w-4 ${i < testimonial.rating ? 'text-amber-500 fill-current' : 'text-gray-300 dark:text-slate-600'}`}
                           />
                         ))}
                       </div>
-                      <p className="text-base text-gray-700 text-center italic font-light mb-6 flex-grow">
+                      <p className="text-base text-gray-700 dark:text-slate-300 text-center italic font-light mb-6 flex-grow">
                         "{testimonial.content}"
                       </p>
                       <div className="text-center">
-                        <div className="font-bold text-slate-800 text-base">{testimonial.name}</div>
+                        <div className="font-bold text-slate-800 dark:text-white text-base">{testimonial.name}</div>
                         <div className="text-amber-500 text-xs font-medium uppercase tracking-wide mt-1">{testimonial.role}</div>
                       </div>
                     </div>

@@ -3,17 +3,73 @@
 /* ── Tailwind v4 : dark mode via classe .dark sur <html> ── */
 @variant dark (&:where(.dark, .dark *));
 
-/* ── Couleurs primaires ── */
+/* ═══════════════════════════════════════════════════════════════════════
+   CHARTE GRAPHIQUE — Motel Bethuli
+   Identité « hospitalité classique revisitée » : noir chaud façon lobby
+   tamisé, laiton/or antique en accent, typo chaleureuse (Fraunces + Plus
+   Jakarta Sans). On surcharge la palette Tailwind existante (amber, primary)
+   pour que TOUT le site (landing, auth, client, admin, réception) hérite
+   du nouveau style sans devoir retoucher chaque page une par une.
+   ═══════════════════════════════════════════════════════════════════════ */
 @theme {
-  --color-primary: #008000;
-  --color-primary-dark: #006400;
+  /* Typographie */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces', 'Georgia', ui-serif, serif;
+
+  /* Laiton / or antique — remplace l'ambre générique Tailwind partout où
+     bg-amber-*, text-amber-*, border-amber-* sont utilisés dans le code. */
+  --color-amber-50:  #FBF3E3;
+  --color-amber-100: #F6E3C1;
+  --color-amber-200: #EDCB8E;
+  --color-amber-300: #E0AE5F;
+  --color-amber-400: #D2963E;
+  --color-amber-500: #C3812B;
+  --color-amber-600: #A3671F;
+  --color-amber-700: #7F4F19;
+  --color-amber-800: #5C3A15;
+  --color-amber-900: #3C280F;
+
+  /* Vert sapin — remplace le vert générique utilisé pour les indicateurs
+     « notifications / présence » des espaces back-office. */
+  --color-primary: #2F6F4E;
+  --color-primary-dark: #1F4D36;
+
+  /* Noir chaud « lobby » — pour les sections sombres, héros, footer */
+  --color-ink-950: #120D08;
+  --color-ink-900: #1A130B;
+  --color-ink-800: #241A0F;
+  --color-ink-700: #352513;
+  --color-ink-600: #4C371E;
+
+  --shadow-gold: 0 10px 30px -8px rgb(195 129 43 / 0.45);
 }
 
-/* ── Typographie ── */
+/* ── Typographie de base ── */
 body {
-    font-family: 'Inter', sans-serif;
-    background-color: #f8fafc; /* slate-50 */
-    transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-sans);
+  background-color: #f8fafc; /* slate-50 */
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@layer base {
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.01em; }
+}
+
+/* Sélection & scrollbar, à la couleur de la maison */
+::selection { background: var(--color-amber-400); color: var(--color-ink-950); }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-amber-400); }
+
+/* Anneau de focus visible au clavier, couleur laiton */
+@layer base {
+  :where(a, button, [role="button"], summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-amber-500);
+    outline-offset: 2px;
+  }
 }
 
 /* ═══════════════════════════════════════════════
@@ -115,7 +171,7 @@ body {
 .dark input:focus,
 .dark textarea:focus,
 .dark select:focus {
-    border-color: #008000 !important;
+    border-color: var(--color-amber-500) !important;
     background-color: #263148 !important;
 }
 
@@ -194,11 +250,11 @@ body {
 /* ── KPI card icon backgrounds ── */
 .dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.15) !important; }
 .dark .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.12) !important; }
-.dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.12) !important; }
+.dark .bg-amber-50 { background-color: rgba(195, 129, 43, 0.15) !important; }
 .dark .bg-red-50 { background-color: rgba(239, 68, 68, 0.12) !important; }
 .dark .bg-blue-50 { background-color: rgba(59, 130, 246, 0.12) !important; }
 .dark .bg-green-50 { background-color: rgba(34, 197, 94, 0.12) !important; }
-.dark .bg-primary\/10 { background-color: rgba(0, 128, 0, 0.15) !important; }
+.dark .bg-primary\/10 { background-color: rgba(47, 111, 78, 0.18) !important; }
 .dark .bg-blue-50\/50 { background-color: rgba(59, 130, 246, 0.08) !important; }
 
 /* ── Progress bars ── */
@@ -211,12 +267,94 @@ body {
     background-color: rgba(30, 58, 138, 0.15) !important;
 }
 
+/* ══════════════════════════════════════════════════════════
+   ANIMATIONS & TEXTURES — identité « Motel Bethuli »
+   ══════════════════════════════════════════════════════════ */
 
-/* ── Animations ── */
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-in {
   animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Apparition douce (texte, cartes) */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Zoom lent façon « plan cinéma » pour les visuels d'ambiance */
+@keyframes ken-burns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-1%, -1%); }
+}
+.ken-burns { animation: ken-burns 9s ease-out both; }
+
+/* Flottement discret (icônes décoratives) */
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-soft { animation: float-soft 5s ease-in-out infinite; }
+
+/* Halo pulsé — CTA principal */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(195, 129, 43, .45); }
+  50% { box-shadow: 0 0 0 10px rgba(195, 129, 43, 0); }
+}
+.glow-pulse { animation: glow-pulse 2.6s ease-out infinite; }
+
+/* Trait animé sous les liens de navigation */
+.link-underline { position: relative; }
+.link-underline::after {
+  content: '';
+  position: absolute; left: 0; right: 100%; bottom: -2px;
+  height: 2px; background: var(--color-amber-500);
+  transition: right .3s cubic-bezier(.2,.8,.2,1);
+}
+.link-underline:hover::after,
+.link-underline.is-active::after { right: 0; }
+
+/* Shimmer de chargement (skeletons) */
+.skeleton { position: relative; overflow: hidden; background-color: #e2e8f0; }
+.dark .skeleton { background-color: #1e293b; }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  animation: skeleton-sweep 1.4s infinite;
+}
+@keyframes skeleton-sweep { 100% { transform: translateX(100%); } }
+
+/* Texte en dégradé laiton, pour les accroches */
+.text-gold-gradient {
+  background: linear-gradient(90deg, var(--color-amber-300), var(--color-amber-500) 60%, var(--color-amber-300));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Grain discret + vignette pour les sections « nuit » (hero, CTA, footer) */
+.bg-noir {
+  background-color: var(--color-ink-950);
+  background-image:
+    radial-gradient(1100px 500px at 15% -10%, rgba(195,129,43,.14), transparent 60%),
+    radial-gradient(900px 500px at 100% 110%, rgba(195,129,43,.08), transparent 55%);
+}
+.bg-grain::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(255,255,255,.12) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+/* Ornement : petit losange entre deux traits, pour les surtitres de section */
+.motif-divider { display: inline-flex; align-items: center; gap: .6rem; }
+.motif-divider::before, .motif-divider::after {
+  content: ''; width: 2.25rem; height: 1px; background: currentColor; opacity: .5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .ken-burns, .float-soft, .glow-pulse, .skeleton::after { animation: none; }
+  html { scroll-behavior: auto; }
 }

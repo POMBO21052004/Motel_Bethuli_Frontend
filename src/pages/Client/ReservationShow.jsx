@@ -5,10 +5,14 @@ import {
     Loader2, Star, CheckCircle, AlertTriangle, MessageSquare,
     ChevronLeft, ChevronRight, X, Send
 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import reservationService from '../../services/client/reservationService';
 import ratingService from '../../services/client/ratingService';
 import { ReservationModel, ReservationStatus } from '../../models/ReservationModel';
 import { getImageUrl } from '../../utils/getImageUrl.jsx';
+import Reveal from '../../components/common/Reveal';
+
+const WHATSAPP_NUMBER = '237673445682';
 
 const formatDate = (d) =>
     d ? new Date(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '—';
@@ -104,52 +108,57 @@ function RatingModal({ reservation, existingRating, onClose, onSuccess }) {
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-            <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md animate-in zoom-in-95">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink-950/60 backdrop-blur-sm">
+            <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
+                className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-md max-h-[90vh] overflow-y-auto"
+            >
                 {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-slate-100">
+                <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-700">
                     <div>
-                        <h3 className="text-lg font-black text-slate-900">
+                        <h3 className="font-serif text-lg font-black text-slate-900 dark:text-white">
                             {existingRating ? 'Modifier votre avis' : 'Laisser un avis'}
                         </h3>
                         <p className="text-xs text-slate-400 mt-0.5">{reservation.room?.name}</p>
                     </div>
-                    <button onClick={onClose} className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors">
-                        <X className="w-4 h-4 text-slate-500" />
+                    <button onClick={onClose} className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 flex items-center justify-center transition-colors">
+                        <X className="w-4 h-4 text-slate-500 dark:text-slate-300" />
                     </button>
                 </div>
 
                 <form onSubmit={submit} className="p-6 space-y-5">
                     {/* Sub ratings */}
-                    <div className="space-y-4 bg-slate-50 rounded-xl p-5 border border-slate-100">
-                        <p className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Critères d'évaluation <span className="text-red-500">*</span></p>
+                    <div className="space-y-4 bg-slate-50 dark:bg-slate-900 rounded-xl p-5 border border-slate-100 dark:border-slate-700">
+                        <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-2">Critères d'évaluation <span className="text-red-500">*</span></p>
                         <SubStarInput label="Propreté de la chambre" value={form.cleanliness_rating} onChange={(v) => setForm(f => ({ ...f, cleanliness_rating: v }))} />
                         <SubStarInput label="Qualité du service" value={form.service_rating} onChange={(v) => setForm(f => ({ ...f, service_rating: v }))} />
                         <SubStarInput label="Confort" value={form.comfort_rating} onChange={(v) => setForm(f => ({ ...f, comfort_rating: v }))} />
                         
-                        <div className="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between">
-                            <span className="text-sm font-bold text-slate-700">Note globale calculée :</span>
-                            <div className="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-full border border-amber-100">
+                        <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <span className="text-sm font-bold text-slate-700 dark:text-slate-300">Note globale calculée :</span>
+                            <div className="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-500/10 px-3 py-1.5 rounded-full border border-amber-100 dark:border-amber-500/20">
                                 <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                                <span className="font-black text-amber-700 text-sm">{computedRating} / 5</span>
+                                <span className="font-black text-amber-700 dark:text-amber-400 text-sm">{computedRating} / 5</span>
                             </div>
                         </div>
                     </div>
 
                     {/* Comment */}
                     <div>
-                        <label className="block text-sm font-bold text-slate-700 mb-1.5">Commentaire</label>
+                        <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-1.5">Commentaire</label>
                         <textarea
                             value={form.comment}
                             onChange={(e) => setForm(f => ({ ...f, comment: e.target.value }))}
                             placeholder="Décrivez votre expérience..."
                             rows={3}
-                            className="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors resize-none"
+                            className="w-full px-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-sm focus:ring-1 focus:ring-amber-500 focus:border-amber-500 outline-none transition-colors resize-none"
                         />
                     </div>
 
                     {error && (
-                        <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-600">
+                        <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl text-sm text-red-600 dark:text-red-400">
                             <AlertTriangle className="w-4 h-4 shrink-0" />
                             {error}
                         </div>
@@ -159,7 +168,7 @@ function RatingModal({ reservation, existingRating, onClose, onSuccess }) {
                         <button
                             type="button"
                             onClick={onClose}
-                            className="flex-1 py-3 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition-colors"
+                            className="flex-1 py-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 font-bold text-sm hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
                         >
                             Annuler
                         </button>
@@ -173,7 +182,7 @@ function RatingModal({ reservation, existingRating, onClose, onSuccess }) {
                         </button>
                     </div>
                 </form>
-            </div>
+            </motion.div>
         </div>
     );
 }
@@ -222,24 +231,26 @@ export default function ClientReservationShow() {
     const existingRating = reservation.rating;
 
     return (
-        <div className="space-y-6 animate-in fade-in pb-12">
+        <div className="space-y-6 pb-12">
             {/* Rating Modal */}
-            {showRatingModal && (
-                <RatingModal
-                    reservation={reservation}
-                    existingRating={existingRating}
-                    onClose={() => setShowRatingModal(false)}
-                    onSuccess={() => {
-                        setShowRatingModal(false);
-                        fetchReservation();
-                    }}
-                />
-            )}
+            <AnimatePresence>
+                {showRatingModal && (
+                    <RatingModal
+                        reservation={reservation}
+                        existingRating={existingRating}
+                        onClose={() => setShowRatingModal(false)}
+                        onSuccess={() => {
+                            setShowRatingModal(false);
+                            fetchReservation();
+                        }}
+                    />
+                )}
+            </AnimatePresence>
 
             {/* Back */}
             <button
                 onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-amber-600 transition-colors group"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors group"
             >
                 <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                 Mes réservations
@@ -247,11 +258,11 @@ export default function ClientReservationShow() {
 
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
                 {/* ── Left ── */}
-                <div className="lg:col-span-3 space-y-6">
+                <Reveal className="lg:col-span-3 space-y-6">
 
                     {/* Gallery */}
                     {images.length > 0 && (
-                        <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+                        <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700">
                             <div className="relative aspect-video overflow-hidden">
                                 <img
                                     src={images[activeImage]}
@@ -295,49 +306,49 @@ export default function ClientReservationShow() {
                     )}
 
                     {/* Dates & Info */}
-                    <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-                        <h2 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700">
+                        <h2 className="font-serif text-lg font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2">
                             <CalendarDays className="w-5 h-5 text-amber-500" />
                             Détails du séjour
                         </h2>
                         <div className="grid grid-cols-2 gap-4">
-                            <div className="bg-slate-50 rounded-xl p-4">
+                            <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-4">
                                 <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Arrivée</p>
-                                <p className="font-bold text-slate-800 text-sm">{formatDateShort(reservation.reservation_date)}</p>
+                                <p className="font-bold text-slate-800 dark:text-slate-100 text-sm">{formatDateShort(reservation.reservation_date)}</p>
                                 <p className="text-xs text-slate-400 mt-0.5">à 12h00</p>
                             </div>
-                            <div className="bg-slate-50 rounded-xl p-4">
+                            <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-4">
                                 <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Départ</p>
-                                <p className="font-bold text-slate-800 text-sm">{formatDateShort(reservation.end_date)}</p>
+                                <p className="font-bold text-slate-800 dark:text-slate-100 text-sm">{formatDateShort(reservation.end_date)}</p>
                                 <p className="text-xs text-slate-400 mt-0.5">à 12h00</p>
                             </div>
                         </div>
                         <div className="mt-4 flex flex-wrap gap-4">
-                            <div className="flex items-center gap-2 text-sm text-slate-600">
+                            <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
                                 <Clock className="w-4 h-4 text-amber-400" />
                                 <span className="font-semibold">{nights} nuit{nights > 1 ? 's' : ''}</span>
                             </div>
-                            <div className="flex items-center gap-2 text-sm text-slate-600">
+                            <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
                                 <MapPin className="w-4 h-4 text-amber-400" />
                                 <span className="font-semibold">{floorLabel}</span>
                             </div>
-                            <div className="flex items-center gap-2 text-sm text-slate-600">
+                            <div className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
                                 <Users className="w-4 h-4 text-amber-400" />
                                 <span className="font-semibold">{room?.capacity} personne{room?.capacity > 1 ? 's' : ''}</span>
                             </div>
                         </div>
                         {reservation.notes && (
-                            <div className="mt-4 pt-4 border-t border-slate-100">
-                                <p className="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Notes</p>
-                                <p className="text-sm text-slate-600 leading-relaxed">{reservation.notes}</p>
+                            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+                                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1">Notes</p>
+                                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{reservation.notes}</p>
                             </div>
                         )}
                     </div>
 
                     {/* Avis */}
-                    <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                    <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-700">
                         <div className="flex items-center justify-between mb-5">
-                            <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <h2 className="font-serif text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
                                 <MessageSquare className="w-5 h-5 text-amber-500" />
                                 {existingRating ? 'Votre avis' : 'Laisser un avis'}
                             </h2>
@@ -353,7 +364,7 @@ export default function ClientReservationShow() {
                         </div>
 
                         {!canRate ? (
-                            <div className="flex items-center gap-3 p-4 bg-slate-50 rounded-xl text-sm text-slate-500">
+                            <div className="flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-900 rounded-xl text-sm text-slate-500 dark:text-slate-400">
                                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
                                 Un avis ne peut être laissé que pour une réservation confirmée.
                             </div>
@@ -362,12 +373,12 @@ export default function ClientReservationShow() {
                                 {/* Stars */}
                                 <div className="flex items-center gap-2">
                                     {[1,2,3,4,5].map(n => (
-                                        <Star key={n} className={`w-5 h-5 ${n <= existingRating.rating ? 'text-amber-400 fill-amber-400' : 'text-slate-200 fill-slate-200'}`} />
+                                        <Star key={n} className={`w-5 h-5 ${n <= existingRating.rating ? 'text-amber-400 fill-amber-400' : 'text-slate-200 dark:text-slate-700 fill-slate-200 dark:fill-slate-700'}`} />
                                     ))}
-                                    <span className="font-black text-slate-800 ml-1">{existingRating.rating}/5</span>
+                                    <span className="font-black text-slate-800 dark:text-white ml-1">{existingRating.rating}/5</span>
                                 </div>
                                 {existingRating.comment && (
-                                    <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 rounded-xl p-4">
+                                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-900 rounded-xl p-4">
                                         "{existingRating.comment}"
                                     </p>
                                 )}
@@ -375,19 +386,19 @@ export default function ClientReservationShow() {
                                 {(existingRating.cleanliness_rating || existingRating.service_rating || existingRating.comfort_rating) && (
                                     <div className="grid grid-cols-3 gap-3 pt-2">
                                         {existingRating.cleanliness_rating && (
-                                            <div className="text-center bg-amber-50 rounded-xl p-3">
+                                            <div className="text-center bg-amber-50 dark:bg-amber-500/10 rounded-xl p-3">
                                                 <p className="text-[10px] text-slate-400 uppercase tracking-wide">Propreté</p>
                                                 <p className="text-lg font-black text-amber-500 mt-0.5">{existingRating.cleanliness_rating}/5</p>
                                             </div>
                                         )}
                                         {existingRating.service_rating && (
-                                            <div className="text-center bg-amber-50 rounded-xl p-3">
+                                            <div className="text-center bg-amber-50 dark:bg-amber-500/10 rounded-xl p-3">
                                                 <p className="text-[10px] text-slate-400 uppercase tracking-wide">Service</p>
                                                 <p className="text-lg font-black text-amber-500 mt-0.5">{existingRating.service_rating}/5</p>
                                             </div>
                                         )}
                                         {existingRating.comfort_rating && (
-                                            <div className="text-center bg-amber-50 rounded-xl p-3">
+                                            <div className="text-center bg-amber-50 dark:bg-amber-500/10 rounded-xl p-3">
                                                 <p className="text-[10px] text-slate-400 uppercase tracking-wide">Confort</p>
                                                 <p className="text-lg font-black text-amber-500 mt-0.5">{existingRating.comfort_rating}/5</p>
                                             </div>
@@ -397,46 +408,47 @@ export default function ClientReservationShow() {
                             </div>
                         ) : (
                             <div className="text-center py-8">
-                                <div className="w-14 h-14 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <div className="w-14 h-14 bg-amber-50 dark:bg-amber-500/10 rounded-full flex items-center justify-center mx-auto mb-3">
                                     <Star className="w-7 h-7 text-amber-300" />
                                 </div>
-                                <p className="text-sm font-medium text-slate-600">Partagez votre expérience</p>
+                                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">Partagez votre expérience</p>
                                 <p className="text-xs text-slate-400 mt-1">Votre avis aide les autres voyageurs à choisir.</p>
                             </div>
                         )}
                     </div>
-                </div>
+                </Reveal>
 
                 {/* ── Right: Summary card ── */}
-                <div className="lg:col-span-2">
-                    <div className="bg-white rounded-2xl shadow-md border border-slate-100 overflow-hidden sticky top-24">
+                <Reveal delay={0.1} className="lg:col-span-2">
+                    <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-100 dark:border-slate-700 overflow-hidden sticky top-24">
                         {/* Gradient header */}
-                        <div className="bg-gradient-to-br from-amber-500 to-amber-600 p-6 text-white">
-                            <h1 className="text-2xl font-black mb-1 leading-tight">{room?.name || 'Chambre'}</h1>
-                            <div className="flex items-center gap-1.5 text-amber-100 text-sm">
+                        <div className="relative bg-ink-950 p-6 text-white overflow-hidden">
+                            <div className="absolute inset-0 bg-gradient-to-br from-amber-600/30 via-transparent to-transparent" />
+                            <h1 className="relative font-serif text-2xl font-black mb-1 leading-tight">{room?.name || 'Chambre'}</h1>
+                            <div className="relative flex items-center gap-1.5 text-amber-200/80 text-sm">
                                 <MapPin className="w-4 h-4" />
                                 {floorLabel} — Motel Bethuli
                             </div>
                         </div>
 
                         {/* Status */}
-                        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-                            <span className="text-sm text-slate-500">Statut</span>
+                        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+                            <span className="text-sm text-slate-500 dark:text-slate-400">Statut</span>
                             <StatusBadge status={reservation.status} />
                         </div>
 
                         {/* Price breakdown */}
-                        <div className="px-6 py-5 space-y-3 border-b border-slate-100">
+                        <div className="px-6 py-5 space-y-3 border-b border-slate-100 dark:border-slate-700">
                             <div className="flex items-center justify-between text-sm">
-                                <span className="text-slate-500">Prix / nuit</span>
-                                <span className="font-semibold text-slate-800">{Number(room?.price_per_day || 0).toLocaleString('fr-FR')} FCFA</span>
+                                <span className="text-slate-500 dark:text-slate-400">Prix / nuit</span>
+                                <span className="font-semibold text-slate-800 dark:text-slate-100">{Number(room?.price_per_day || 0).toLocaleString('fr-FR')} FCFA</span>
                             </div>
                             <div className="flex items-center justify-between text-sm">
-                                <span className="text-slate-500">Durée</span>
-                                <span className="font-semibold text-slate-800">{nights} nuit{nights > 1 ? 's' : ''}</span>
+                                <span className="text-slate-500 dark:text-slate-400">Durée</span>
+                                <span className="font-semibold text-slate-800 dark:text-slate-100">{nights} nuit{nights > 1 ? 's' : ''}</span>
                             </div>
-                            <div className="flex items-center justify-between font-black text-base pt-2 border-t border-slate-100">
-                                <span className="text-slate-800">Total</span>
+                            <div className="flex items-center justify-between font-black text-base pt-2 border-t border-slate-100 dark:border-slate-700">
+                                <span className="text-slate-800 dark:text-white">Total</span>
                                 <span className="text-amber-500">{Number(reservation.total_price).toLocaleString('fr-FR')} FCFA</span>
                             </div>
                         </div>
@@ -445,7 +457,7 @@ export default function ClientReservationShow() {
                         <div className="px-6 py-5 space-y-3">
                             {reservation.status === ReservationStatus.PENDING && (
                                 <a
-                                    href={`https://wa.me/237600000000?text=${encodeURIComponent(`Bonjour, je vous contacte pour confirmer ma réservation (${reservation.id}) pour la chambre "${room?.name}" du ${formatDateShort(reservation.reservation_date)} au ${formatDateShort(reservation.end_date)}.`)}`}
+                                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Bonjour, je vous contacte pour confirmer ma réservation (${reservation.id}) pour la chambre "${room?.name}" du ${formatDateShort(reservation.reservation_date)} au ${formatDateShort(reservation.end_date)}.`)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex items-center justify-center gap-2 w-full py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-xl font-bold text-sm transition-colors"
@@ -457,7 +469,7 @@ export default function ClientReservationShow() {
                             {canRate && (
                                 <button
                                     onClick={() => setShowRatingModal(true)}
-                                    className="flex items-center justify-center gap-2 w-full py-3 border-2 border-amber-500 text-amber-600 hover:bg-amber-500 hover:text-white rounded-xl font-bold text-sm transition-all"
+                                    className="flex items-center justify-center gap-2 w-full py-3 border-2 border-amber-500 text-amber-600 dark:text-amber-400 hover:bg-amber-500 hover:text-white rounded-xl font-bold text-sm transition-all"
                                 >
                                     <Star className="w-4 h-4" />
                                     {existingRating ? 'Modifier mon avis' : 'Évaluer ce séjour'}
@@ -465,7 +477,7 @@ export default function ClientReservationShow() {
                             )}
                             <Link
                                 to="/client/reservations"
-                                className="flex items-center justify-center gap-2 w-full py-3 border-2 border-slate-200 hover:border-amber-400 text-slate-600 hover:text-amber-600 rounded-xl font-semibold text-sm transition-all"
+                                className="flex items-center justify-center gap-2 w-full py-3 border-2 border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 rounded-xl font-semibold text-sm transition-all"
                             >
                                 Toutes mes réservations
                             </Link>
@@ -478,7 +490,7 @@ export default function ClientReservationShow() {
                             </Link>
                         </div>
                     </div>
-                </div>
+                </Reveal>
             </div>
         </div>
     );

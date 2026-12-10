@@ -4,6 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useNotification } from '../../contexts/NotificationContext';
 import { Bell, LogOut, Sun, Moon, ChevronDown, User } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { getImageUrl } from '../../utils/getImageUrl.jsx';
 import logo from '../../assets/logo.png';
 
@@ -31,14 +32,14 @@ export default function Header({ onToggleNotifications, showNotifications }) {
     ];
 
     return (
-        <header className="w-full bg-white shadow-sm sticky top-0 z-50">
+        <header className="w-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm border-b border-amber-500/10 sticky top-0 z-50">
             <div className="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
 
                 {/* Logo */}
-                <Link to="/client/dashboard" className="flex-shrink-0 flex items-center gap-2">
+                <Link to="/client/dashboard" className="flex-shrink-0 flex items-center gap-2 group">
                     <img src={logo} alt="Motel Bethuli" className="h-12 w-auto object-contain" />
-                    <span className="font-serif font-bold text-2xl text-slate-800 tracking-tight hidden sm:block">
-                        Motel <span className="text-amber-500">Bethuli</span>
+                    <span className="font-serif font-bold text-2xl text-slate-800 dark:text-white tracking-tight hidden sm:block">
+                        Motel <span className="text-amber-500 group-hover:text-amber-400 transition-colors">Bethuli</span>
                     </span>
                 </Link>
 
@@ -49,10 +50,10 @@ export default function Header({ onToggleNotifications, showNotifications }) {
                             key={path}
                             to={path}
                             className={({ isActive }) =>
-                                `inline-flex items-center h-full px-4 text-sm font-medium border-b-2 transition-colors duration-150 ` +
+                                `inline-flex items-center h-full px-4 text-sm font-semibold uppercase tracking-wide border-b-2 transition-colors duration-150 ` +
                                 (isActive
-                                    ? 'border-amber-500 text-amber-600'
-                                    : 'border-transparent text-slate-600 hover:border-amber-400 hover:text-amber-500')
+                                    ? 'border-amber-500 text-amber-600 dark:text-amber-400'
+                                    : 'border-transparent text-slate-600 dark:text-slate-300 hover:border-amber-400 hover:text-amber-500')
                             }
                         >
                             {label}
@@ -66,7 +67,7 @@ export default function Header({ onToggleNotifications, showNotifications }) {
                     {/* Theme toggle */}
                     <button
                         onClick={toggleTheme}
-                        className="p-2 rounded-lg text-slate-500 hover:text-amber-500 hover:bg-amber-50 transition-colors"
+                        className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition-colors"
                         title={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'}
                     >
                         {isDark ? <Sun size={18} /> : <Moon size={18} />}
@@ -77,8 +78,8 @@ export default function Header({ onToggleNotifications, showNotifications }) {
                         onClick={onToggleNotifications}
                         className={`relative p-2 rounded-lg transition-colors ${
                             showNotifications
-                                ? 'text-amber-500 bg-amber-50'
-                                : 'text-slate-500 hover:text-amber-500 hover:bg-amber-50'
+                                ? 'text-amber-500 bg-amber-50 dark:bg-amber-500/10'
+                                : 'text-slate-500 dark:text-slate-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-500/10'
                         }`}
                         title="Notifications"
                     >
@@ -94,21 +95,21 @@ export default function Header({ onToggleNotifications, showNotifications }) {
                     <div className="relative">
                         <button
                             onClick={() => setDropdownOpen(prev => !prev)}
-                            className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50 transition-colors"
+                            className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-amber-300 hover:bg-amber-50 dark:hover:bg-amber-500/10 transition-colors"
                         >
                             {/* Avatar */}
                             {user?.photo ? (
                                 <img
                                     src={getImageUrl(user.photo)}
                                     alt={fullName}
-                                    className="h-7 w-7 rounded-lg object-cover"
+                                    className="h-7 w-7 rounded-lg object-cover ring-1 ring-amber-500/30"
                                 />
                             ) : (
                                 <span className="h-7 w-7 rounded-lg bg-amber-500 text-white font-black text-xs flex items-center justify-center">
                                     {initials}
                                 </span>
                             )}
-                            <span className="hidden sm:block text-sm font-medium text-slate-700 max-w-[120px] truncate">
+                            <span className="hidden sm:block text-sm font-medium text-slate-700 dark:text-slate-200 max-w-[120px] truncate">
                                 {fullName}
                             </span>
                             <ChevronDown
@@ -117,40 +118,48 @@ export default function Header({ onToggleNotifications, showNotifications }) {
                             />
                         </button>
 
-                            {/* Dropdown menu */}
-                        {dropdownOpen && (
-                            <>
-                                {/* Backdrop */}
-                                <div
-                                    className="fixed inset-0 z-10"
-                                    onClick={() => setDropdownOpen(false)}
-                                />
-                                <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-slate-100 py-1 z-20">
-                                    <div className="px-4 py-2 border-b border-slate-100">
-                                        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Mon compte</p>
-                                        <p className="text-sm font-medium text-slate-800 truncate">{fullName}</p>
-                                        {user?.email && (
-                                            <p className="text-xs text-slate-400 truncate">{user.email}</p>
-                                        )}
-                                    </div>
-                                    <Link
-                                        to="/client/profile"
-                                        className="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+                        {/* Dropdown menu */}
+                        <AnimatePresence>
+                            {dropdownOpen && (
+                                <>
+                                    {/* Backdrop */}
+                                    <div
+                                        className="fixed inset-0 z-10"
                                         onClick={() => setDropdownOpen(false)}
+                                    />
+                                    <motion.div
+                                        initial={{ opacity: 0, y: -8, scale: 0.97 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: -8, scale: 0.97 }}
+                                        transition={{ duration: 0.15 }}
+                                        className="absolute right-0 mt-2 w-52 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-100 dark:border-slate-700 py-1.5 z-20 overflow-hidden"
                                     >
-                                        <User size={15} className="text-slate-400" />
-                                        Mon Profil
-                                    </Link>
-                                    <button
-                                        onClick={handleLogout}
-                                        className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
-                                    >
-                                        <LogOut size={15} />
-                                        Se déconnecter
-                                    </button>
-                                </div>
-                            </>
-                        )}
+                                        <div className="px-4 py-2.5 border-b border-slate-100 dark:border-slate-700">
+                                            <p className="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Mon compte</p>
+                                            <p className="text-sm font-semibold text-slate-800 dark:text-white truncate">{fullName}</p>
+                                            {user?.email && (
+                                                <p className="text-xs text-slate-400 dark:text-slate-500 truncate">{user.email}</p>
+                                            )}
+                                        </div>
+                                        <Link
+                                            to="/client/profile"
+                                            className="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+                                            onClick={() => setDropdownOpen(false)}
+                                        >
+                                            <User size={15} />
+                                            Mon Profil
+                                        </Link>
+                                        <button
+                                            onClick={handleLogout}
+                                            className="w-full flex items-center gap-2 px-4 py-2.5 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
+                                        >
+                                            <LogOut size={15} />
+                                            Se déconnecter
+                                        </button>
+                                    </motion.div>
+                                </>
+                            )}
+                        </AnimatePresence>
                     </div>
                 </div>
             </div>

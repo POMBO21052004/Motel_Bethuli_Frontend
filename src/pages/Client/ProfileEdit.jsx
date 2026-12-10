@@ -4,6 +4,7 @@ import { User, Phone, Loader2, Save, ArrowLeft, AlertTriangle, CheckCircle2, Cal
 import { useAuth } from '../../contexts/AuthContext';
 import profileService from '../../services/client/profileService';
 import { getImageUrl } from '../../utils/getImageUrl';
+import Reveal from '../../components/common/Reveal';
 
 export default function ClientProfileEdit() {
     const { user, setUser } = useAuth();
@@ -115,22 +116,22 @@ export default function ClientProfileEdit() {
     const initials = `${formData.prenom?.[0] || ''}${formData.nom?.[0] || ''}`.toUpperCase() || '👤';
 
     return (
-        <div className="max-w-6xl mx-auto space-y-6 pb-12 animate-in fade-in">
+        <div className="max-w-6xl mx-auto space-y-6 pb-12">
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <Link to="/client/profile" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-amber-500 transition-colors mb-3 uppercase tracking-wider">
                         <ArrowLeft className="w-3.5 h-3.5" /> Retour
                     </Link>
-                    <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-slate-800 tracking-tight">Paramètres du profil</h1>
+                    <h1 className="text-3xl sm:text-4xl font-serif font-extrabold text-slate-800 dark:text-white tracking-tight">Paramètres du profil</h1>
                     <div className="w-12 h-1 bg-amber-500 rounded-full mt-3" />
                 </div>
-                <div className="hidden md:flex text-sm text-slate-500 items-center gap-2 font-medium">
+                <div className="hidden md:flex text-sm text-slate-500 dark:text-slate-400 items-center gap-2 font-medium">
                     <span className="text-amber-500">Profil</span>
                     <ChevronRight className="w-4 h-4" />
                     <span>Édition</span>
                 </div>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 
@@ -152,14 +153,14 @@ export default function ClientProfileEdit() {
                             </div>
                         )}
 
-                        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-                            <div className="px-6 py-5 border-b border-slate-50 bg-slate-50/50">
-                                <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider">Informations de base</h3>
+                        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+                            <div className="px-6 py-5 border-b border-slate-50 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/40">
+                                <h3 className="text-sm font-black text-slate-800 dark:text-white uppercase tracking-wider">Informations de base</h3>
                             </div>
                             <div className="p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 {/* Prénom */}
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Prénom <span className="text-red-500">*</span></label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Prénom <span className="text-red-500">*</span></label>
                                     <div className="relative group">
                                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors group-focus-within:text-amber-500 text-slate-400">
                                             <User className="h-4 w-4" />
@@ -170,7 +171,7 @@ export default function ClientProfileEdit() {
                                             value={formData.prenom}
                                             onChange={handleChange}
                                             required
-                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
+                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
                                             placeholder="John"
                                         />
                                     </div>
@@ -178,7 +179,7 @@ export default function ClientProfileEdit() {
 
                                 {/* Nom */}
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Nom <span className="text-red-500">*</span></label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Nom <span className="text-red-500">*</span></label>
                                     <div className="relative group">
                                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors group-focus-within:text-amber-500 text-slate-400">
                                             <User className="h-4 w-4" />
@@ -189,7 +190,7 @@ export default function ClientProfileEdit() {
                                             value={formData.nom}
                                             onChange={handleChange}
                                             required
-                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
+                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
                                             placeholder="Doe"
                                         />
                                     </div>
@@ -197,12 +198,12 @@ export default function ClientProfileEdit() {
 
                                 {/* Sexe */}
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Sexe</label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Sexe</label>
                                     <select
                                         name="sexe"
                                         value={formData.sexe}
                                         onChange={handleChange}
-                                        className="block w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all appearance-none cursor-pointer"
+                                        className="block w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all appearance-none cursor-pointer"
                                         style={{ backgroundImage: 'url("data:image/svg+xml,%3csvg xmlns=\'http://www.w3.org/2000/svg\' fill=\'none\' viewBox=\'0 0 20 20\'%3e%3cpath stroke=\'%2394a3b8\' stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'1.5\' d=\'M6 8l4 4 4-4\'/%3e%3c/svg%3e")', backgroundPosition: 'right 0.5rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.5em 1.5em' }}
                                     >
                                         <option value="">Non spécifié</option>
@@ -214,7 +215,7 @@ export default function ClientProfileEdit() {
 
                                 {/* Date de naissance */}
                                 <div>
-                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Date de naissance</label>
+                                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Date de naissance</label>
                                     <div className="relative group">
                                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors group-focus-within:text-amber-500 text-slate-400">
                                             <Calendar className="h-4 w-4" />
@@ -224,19 +225,19 @@ export default function ClientProfileEdit() {
                                             name="date_naissance"
                                             value={formData.date_naissance}
                                             onChange={handleChange}
-                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all cursor-text [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-50 hover:[&::-webkit-calendar-picker-indicator]:opacity-100"
+                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all cursor-text [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-50 hover:[&::-webkit-calendar-picker-indicator]:opacity-100"
                                         />
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-                            <div className="px-6 py-5 border-b border-slate-50 bg-slate-50/50">
-                                <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider">Coordonnées</h3>
+                        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+                            <div className="px-6 py-5 border-b border-slate-50 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-900/40">
+                                <h3 className="text-sm font-black text-slate-800 dark:text-white uppercase tracking-wider">Coordonnées</h3>
                             </div>
                             <div className="p-6 sm:p-8">
-                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Téléphone principal</label>
+                                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Téléphone principal</label>
                                 <div className="flex flex-col sm:flex-row gap-3">
                                     <div className="relative sm:w-1/3 group">
                                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors group-focus-within:text-amber-500 text-slate-400">
@@ -247,7 +248,7 @@ export default function ClientProfileEdit() {
                                             name="code_phone"
                                             value={formData.code_phone}
                                             onChange={handleChange}
-                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
+                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
                                             placeholder="Code ex: +237"
                                         />
                                     </div>
@@ -260,12 +261,12 @@ export default function ClientProfileEdit() {
                                             name="phone"
                                             value={formData.phone}
                                             onChange={handleChange}
-                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
+                                            className="block w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all placeholder:text-slate-300"
                                             placeholder="Numéro sans le code"
                                         />
                                     </div>
                                 </div>
-                                <p className="text-xs font-medium text-slate-400 mt-3 flex items-center gap-1.5">
+                                <p className="text-xs font-medium text-slate-400 dark:text-slate-500 mt-3 flex items-center gap-1.5">
                                     Un numéro valide facilite vos échanges avec la réception via WhatsApp.
                                 </p>
                             </div>
@@ -274,7 +275,7 @@ export default function ClientProfileEdit() {
                         <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-4">
                             <Link 
                                 to="/client/profile"
-                                className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm text-slate-600 bg-white border-2 border-slate-100 hover:border-slate-200 hover:bg-slate-50 transition-all text-center"
+                                className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 hover:border-slate-200 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all text-center"
                             >
                                 Annuler
                             </Link>

@@ -5,10 +5,12 @@ import {
     Star, ChevronRight, MessageCircle, AlertTriangle, CheckCircle2,
     Loader2, ArrowRight, Hotel, Users, MapPin
 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
 import dashboardService from '../../services/client/dashboardService';
 import { getImageUrl } from '../../utils/getImageUrl.jsx';
 import { ReservationModel, ReservationStatus } from '../../models/ReservationModel';
+import Reveal from '../../components/common/Reveal';
 import slide1 from '../../assets/slides/slide1.png';
 import slide2 from '../../assets/slides/slide2.png';
 import slide3 from '../../assets/slides/slide3.png';
@@ -30,24 +32,28 @@ function getGreeting() {
 // ── Stat Card ─────────────────────────────────────────────────────────────────
 function StatCard({ icon: Icon, label, value, color = 'amber', accent }) {
     const colors = {
-        amber:   'bg-amber-50 text-amber-600 border-amber-100',
-        emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-        indigo:  'bg-indigo-50 text-indigo-600 border-indigo-100',
-        rose:    'bg-rose-50 text-rose-600 border-rose-100',
+        amber:   'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-100 dark:border-amber-500/20',
+        emerald: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20',
+        indigo:  'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-100 dark:border-indigo-500/20',
+        rose:    'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-500/20',
     };
     return (
-        <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm hover:shadow-md transition-shadow flex items-center justify-between">
+        <motion.div
+            whileHover={{ y: -3 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+            className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm hover:shadow-md transition-shadow flex items-center justify-between"
+        >
             <div>
                 <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">{label}</p>
                 <div className="flex items-baseline gap-2 mt-1">
-                    <p className="text-2xl font-black text-slate-900">{value ?? 0}</p>
+                    <p className="font-serif text-2xl font-black text-slate-900">{value ?? 0}</p>
                     {accent && <p className="text-[10px] font-bold text-slate-400 hidden sm:block">{accent}</p>}
                 </div>
             </div>
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center border shrink-0 ${colors[color]}`}>
                 <Icon className="w-5 h-5" />
             </div>
-        </div>
+        </motion.div>
     );
 }
 
@@ -58,9 +64,10 @@ function RoomCard({ room }) {
         : null;
 
     return (
+        <motion.div whileHover={{ y: -4 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} className="h-full">
         <Link
             to={`/client/rooms/${room.id}`}
-            className="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
+            className="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col h-full"
         >
             {/* Image */}
             <div className="relative h-44 shrink-0 overflow-hidden bg-slate-100">
@@ -109,7 +116,7 @@ function RoomCard({ room }) {
 
             {/* Content */}
             <div className="p-4 flex flex-col flex-1">
-                <h4 className="text-base font-bold text-slate-900 leading-tight line-clamp-1 group-hover:text-amber-500 transition-colors mb-1">
+                <h4 className="font-serif text-base font-bold text-slate-900 leading-tight line-clamp-1 group-hover:text-amber-500 transition-colors mb-1">
                     {room.name}
                 </h4>
                 <p className="text-amber-500 text-xs font-bold flex items-center gap-0.5 mb-2">
@@ -128,6 +135,7 @@ function RoomCard({ room }) {
                 </div>
             </div>
         </Link>
+        </motion.div>
     );
 }
 
@@ -155,7 +163,7 @@ function NextStayCard({ reservation }) {
             <div className="p-4 flex flex-col gap-3 flex-1">
                 <div>
                     <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Chambre</p>
-                    <p className="font-black text-slate-900 truncate">{reservation.room?.name}</p>
+                    <p className="font-serif font-black text-slate-900 truncate">{reservation.room?.name}</p>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-xs">
                     <div>
@@ -178,7 +186,7 @@ function NextStayCard({ reservation }) {
                     <button
                         onClick={() => {
                             const text = encodeURIComponent(`Bonjour, je souhaite confirmer ma réservation pour la chambre "${reservation.room?.name}".`);
-                            window.open(`https://wa.me/237600000000?text=${text}`, '_blank');
+                            window.open(`https://wa.me/237673445682?text=${text}`, '_blank');
                         }}
                         className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#25D366]/10 text-[#25D366] font-bold text-xs hover:bg-[#25D366]/20 transition-colors mt-auto"
                     >
@@ -275,17 +283,18 @@ export default function ClientDashboard() {
         <div className="space-y-6 animate-in fade-in duration-500 pb-6" style={{ color: T.onSurface }}>
 
             {/* ── HERO CAROUSEL ──────────────────────────────────────────────────────── */}
-            <div className="relative overflow-hidden rounded-3xl min-h-[350px] shadow-2xl flex flex-col justify-between">
+            <div className="relative overflow-hidden rounded-3xl min-h-[350px] shadow-2xl flex flex-col justify-between bg-ink-950">
                 {/* Background Slides */}
                 {heroSlides.map((slide, idx) => (
                     <div
                         key={idx}
                         className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-100 z-0' : 'opacity-0 z-0'}`}
                     >
-                        <img src={slide.image} alt="" className="w-full h-full object-cover" />
-                        <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/70 to-slate-900/30" />
+                        <img src={slide.image} alt="" className={`w-full h-full object-cover ${idx === currentSlide ? 'ken-burns' : ''}`} />
+                        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/90 via-ink-950/70 to-ink-950/30" />
                     </div>
                 ))}
+                <div className="absolute inset-0 bg-grain opacity-40 pointer-events-none" />
 
                 {/* Top Overlay: Identity, Date, Badge */}
                 <div className="relative z-10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -358,7 +367,7 @@ export default function ClientDashboard() {
 
             {/* ── BANNIÈRE CNI (incitative, non bloquante) ─────────────────── */}
             {!cniVerified && (
-                <div className="flex items-start gap-4 p-5 rounded-2xl border border-amber-200 bg-amber-50">
+                <Reveal className="flex items-start gap-4 p-5 rounded-2xl border border-amber-200 bg-amber-50">
                     <AlertTriangle className="w-6 h-6 text-amber-500 shrink-0 mt-0.5" />
                     <div className="flex-1">
                         <p className="font-black text-amber-800 text-sm">Accélérez la validation de vos réservations</p>
@@ -367,22 +376,22 @@ export default function ClientDashboard() {
                     <Link to="/client/profile" className="shrink-0 px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-black hover:bg-amber-600 transition-colors">
                         Ajouter →
                     </Link>
-                </div>
+                </Reveal>
             )}
 
             {/* ── STATS ─────────────────────────────────────────────────────── */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <Reveal delay={0.05} className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <StatCard icon={CalendarDays}  label="Réservations"  value={stats?.total}         color="amber"   accent="Toutes périodes" />
                 <StatCard icon={Clock3}         label="En attente"    value={stats?.pending}        color="rose"    accent="À confirmer" />
                 <StatCard icon={CheckCircle2}   label="Confirmées"   value={stats?.confirmed}      color="emerald" accent="Séjours validés" />
                 <StatCard icon={Star}           label="Avis déposés" value={stats?.ratings_count}  color="indigo"  accent="Notes laissées" />
-            </div>
+            </Reveal>
 
             {/* ── PROCHAIN SÉJOUR — seulement si existe, scroll horizontal si 3+ ── */}
             {upcomingReservations.length > 0 && (
-                <div>
+                <Reveal delay={0.1}>
                     <div className="flex items-center justify-between mb-3">
-                        <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                        <h2 className="font-serif text-lg font-black text-slate-900 flex items-center gap-2">
                             <CalendarCheck2 className="w-5 h-5 text-amber-500" /> Prochain séjour
                         </h2>
                         <Link to="/client/reservations" className="flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:text-amber-700 transition-colors">
@@ -409,13 +418,13 @@ export default function ClientDashboard() {
                             </div>
                         )}
                     </div>
-                </div>
+                </Reveal>
             )}
 
             {/* ── CHAMBRES DISPONIBLES ──────────────────────────────────────── */}
-            <div>
+            <Reveal delay={0.15}>
                 <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                    <h2 className="font-serif text-lg font-black text-slate-900 flex items-center gap-2">
                         <BedDouble className="w-5 h-5 text-amber-500" />
                         Nos chambres
                         <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-black">{available_rooms_count} disponibles</span>
@@ -436,13 +445,13 @@ export default function ClientDashboard() {
                         <p className="font-black text-slate-400 text-sm">Aucune chambre disponible pour le moment</p>
                     </div>
                 )}
-            </div>
+            </Reveal>
 
             {/* ── ACTIVITÉ RÉCENTE ──────────────────────────────────────────── */}
             {recent_reservations?.length > 0 && (
-                <div>
+                <Reveal delay={0.2}>
                     <div className="flex items-center justify-between mb-4">
-                        <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                        <h2 className="font-serif text-lg font-black text-slate-900 flex items-center gap-2">
                             <Activity className="w-5 h-5 text-amber-500" /> Activité récente
                         </h2>
                         <Link to="/client/reservations" className="flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:text-amber-700 transition-colors">
@@ -468,7 +477,7 @@ export default function ClientDashboard() {
                             </div>
                         ))}
                     </div>
-                </div>
+                </Reveal>
             )}
         </div>
     );
